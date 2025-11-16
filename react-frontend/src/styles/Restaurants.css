@@ -1,0 +1,98 @@
+.restaurants-container {
+  padding: 40px;
+  color: #fff;
+  min-height: 100vh;
+  background: #0f0f0f;
+  font-family: 'Poppins', sans-serif;
+}
+
+.title {
+  font-size: 32px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.search-box {
+  margin-bottom: 30px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-gap: 25px;
+}
+
+.restaurant-card {
+  background: #1b1b1b;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0px 0px 20px rgba(255, 145, 0, 0.15);
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.restaurant-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 25px rgba(255, 134, 0, 0.5);
+}
+
+.restaurant-image {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+}
+
+.restaurant-info {
+  padding: 15px;
+}
+
+.restaurant-info h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #ffa500;
+}
+
+.restaurant-info p {
+  font-size: 14px;
+  margin-top: 5px;
+  color: #ddd;
+}
+
+.restaurant-info button {
+  margin-top: 12px;
+  padding: 10px 20px;
+  background: #ff7f00;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.restaurant-info button:hover {
+  background: #ffa500;
+}
+@media (max-width: 600px) {
+  .restaurant-card {
+    margin-bottom: 20px;
+  }
+}
+.restaurant-card:last-child {
+  margin-bottom: 0;
+}
+.restaurant-card:first-child {
+  margin-top: 0;
+}
+.restaurant-card:nth-child(odd) {
+  background: #2a2a2a;
+}

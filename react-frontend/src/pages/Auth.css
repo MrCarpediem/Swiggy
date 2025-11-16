@@ -1,0 +1,214 @@
+/* 🌈 GLOBAL COLORS */
+:root {
+  --primary: #ff6b00;
+  --primary-dark: #e65d00;
+
+  --bg-dark: #0f0f0f;
+  --bg-light: #f9fafb;
+
+  --text-dark: #1a1a1a;
+  --text-light: #ffffff;
+
+  --glass-dark: rgba(255, 255, 255, 0.08);
+  --glass-light: rgba(255, 255, 255, 0.9);
+}
+
+/* 🌗 THEME HANDLING */
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+body.light {
+  background: var(--bg-light);
+  color: var(--text-dark);
+}
+
+/* 🔥 AUTH PAGE LAYOUT */
+.auth-page {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 🎨 LEFT GRADIENT PANEL */
+.auth-left {
+  flex: 1;
+  background: linear-gradient(135deg, #ff914d, #ff6b00);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 70px;
+  color: white;
+  animation: slideLeft 1s ease;
+}
+
+.auth-left h1 {
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.auth-left p {
+  margin-top: 15px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* 🌟 SWIGGY LOGO */
+.auth-logo {
+  width: 70px;
+  margin-bottom: 25px;
+}
+
+/* ❄ RIGHT PANEL WITH GLASS CARD */
+.auth-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-dark);
+  position: relative;
+  animation: fadeIn 1.2s ease;
+}
+
+body.light .auth-right {
+  background: var(--bg-light);
+}
+
+/* ✨ GLASSMORPHISM CARD */
+.auth-card {
+  width: 400px;
+  padding: 40px;
+  border-radius: 22px;
+  backdrop-filter: blur(25px);
+  background: var(--glass-dark);
+  color: var(--text-light);
+  box-shadow: 0 0 40px rgba(255, 107, 0, 0.3);
+  animation: floatUp 0.7s ease;
+}
+
+body.light .auth-card {
+  background: var(--glass-light);
+  color: var(--text-dark);
+}
+
+/* INPUTS */
+.auth-input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255,255,255,0.25);
+  color: white;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+body.light .auth-input {
+  background: rgba(0,0,0,0.05);
+  color: #111;
+}
+
+.auth-input:focus {
+  background: rgba(255,255,255,0.35);
+  outline: none;
+}
+
+/* BUTTON */
+.auth-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  background: var(--primary);
+  color: white;
+  transition: 0.3s;
+}
+
+.auth-btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.03);
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+}
+
+/* ✨ SOCIAL LOGIN */
+.social-container {
+  display: flex;
+  margin-top: 15px;
+  gap: 12px;
+}
+
+.social-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: transparent;
+  color: white;
+}
+
+body.light .social-btn {
+  color: #333;
+  border: 1px solid #ccc;
+}
+
+.social-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 6px 14px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* LINKS */
+.auth-switch {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.auth-switch a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 🌈 ANIMATIONS */
+@keyframes slideLeft {
+  from { transform: translateX(-50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes floatUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; } 
+  to { opacity: 1; }
+}
+
+/* 📱 MOBILE RESPONSIVE */
+@media (max-width: 800px) {
+  .auth-page {
+    flex-direction: column;
+  }
+
+  .auth-left {
+    display: none;
+  }
+
+  .auth-card {
+    width: 90%;
+  }
+}

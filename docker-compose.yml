@@ -1,0 +1,71 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: swiggy-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: swiggydb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  auth:
+    build: ./auth-service
+    container_name: swiggy-auth
+    ports:
+      - "5001:5001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:password@swiggy-postgres:5432/swiggydb
+      FLASK_ENV: development
+    restart: always
+
+  restaurant:
+    build: ./restaurant-service
+    container_name: swiggy-restaurant
+    ports:
+      - "5002:5002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:password@swiggy-postgres:5432/swiggydb
+      FLASK_ENV: development
+    restart: always
+
+  order:
+    build: ./order-service
+    container_name: swiggy-order
+    ports:
+      - "5003:5003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:password@swiggy-postgres:5432/swiggydb
+      FLASK_ENV: development
+    restart: always
+
+  frontend:
+    build: ./react-frontend
+    container_name: swiggy-frontend
+    ports:
+      - "3000:3000"
+    stdin_open: true
+    tty: true
+    depends_on:
+      - auth
+      - restaurant
+      - order
+
+volumes:
+  pgdata:

@@ -1,0 +1,151 @@
+/* src/pages/Signup.css - glassmorphic modal & form */
+
+:root{
+  --card-bg: rgba(255,255,255,0.04);
+  --card-border: rgba(255,255,255,0.08);
+  --accent: #ffffff;
+  --muted: rgba(255,255,255,0.65);
+}
+
+.auth-overlay{
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.85) 60%);
+  z-index: 9999;
+  padding: 24px;
+}
+
+.auth-card{
+  width: 420px;
+  max-width: calc(100% - 48px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  position: relative;
+  color: var(--accent);
+}
+
+.auth-close{
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  background: rgba(255,255,255,0.03);
+  border: none;
+  color: var(--muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.auth-title{
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.auth-tab-row{
+  display:flex;
+  gap:8px;
+  margin-bottom: 12px;
+}
+
+.tab{
+  flex:1;
+  padding:8px 12px;
+  background: transparent;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab.active{
+  background: rgba(255,255,255,0.06);
+  color: var(--accent);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.auth-form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top: 6px;
+}
+
+.name-row{
+  display:flex;
+  gap:8px;
+}
+
+.name-row input{ flex:1; }
+
+input, select {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 12px;
+  border-radius: 8px;
+  color: var(--accent);
+  outline: none;
+}
+
+input::placeholder{
+  color: rgba(255,255,255,0.45);
+}
+
+.phone-row{ display:flex; gap:8px; }
+.country-code{ width:84px; }
+
+.primary-btn{
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg,#ffffff 0%, #d7d7d7 100%);
+  color: #000;
+  font-weight: 600;
+  margin-top:6px;
+}
+
+.divider{
+  text-align:center;
+  color: rgba(255,255,255,0.5);
+  font-size:12px;
+  margin-top:8px;
+  margin-bottom:8px;
+}
+
+.social-row{
+  display:flex;
+  gap:8px;
+  justify-content:space-between;
+}
+
+.social-btn{
+  flex:1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: var(--accent);
+  cursor: pointer;
+  font-weight:600;
+}
+
+.social-google{ }
+.social-apple{ }
+
+.terms{
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  text-align:center;
+  margin-top:8px;
+}

@@ -1,0 +1,20 @@
+.env
+# Python
+__pycache__/
+*.py[cod]
+*.env
+venv/
+env/
+.Python
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+build/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+*.log

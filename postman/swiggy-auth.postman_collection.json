@@ -1,0 +1,39 @@
+{
+  "info": { "name": "Swiggy Auth", "_postman_id": "swiggy-auth", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:5001/register", "protocol": "http", "host": ["localhost"], "port": "5001", "path": ["register"] },
+        "body": { "mode": "raw", "raw": "{\"username\":\"prem\",\"email\":\"prem@test.com\",\"password\":\"1234\",\"role\":\"user\"}" }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:5001/login", "protocol": "http", "host": ["localhost"], "port": "5001", "path": ["login"] },
+        "body": { "mode": "raw", "raw": "{\"username\":\"prem\",\"password\":\"1234\"}" }
+      }
+    },
+    {
+      "name": "Me (get current user)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key":"Authorization", "value":"Bearer {{jwt}}" }],
+        "url": { "raw": "http://localhost:5001/me", "protocol": "http", "host": ["localhost"], "port": "5001", "path": ["me"] }
+      }
+    },
+    {
+      "name": "Admin dashboard",
+      "request": {
+        "method": "GET",
+        "header": [{ "key":"Authorization", "value":"Bearer {{jwt}}" }],
+        "url": { "raw": "http://localhost:5001/admin/dashboard", "protocol": "http", "host": ["localhost"], "port": "5001", "path": ["admin","dashboard"] }
+      }
+    }
+  ]
+}
